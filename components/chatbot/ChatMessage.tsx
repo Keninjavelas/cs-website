@@ -33,7 +33,7 @@ export default function ChatMessage({ message, onActionClick }: ChatMessageProps
         className={`px-4 py-2 rounded-2xl max-w-[80%] text-sm ${
           isUser
             ? "bg-sky-600 text-white rounded-br-none"
-            : "bg-white border border-gray-200 text-gray-800 rounded-tl-none"
+            : "bg-[#EFF6FF] border border-blue-100 text-gray-800 rounded-tl-none"
         }`}
       >
         <p className="whitespace-pre-wrap break-words">{message.text}</p>

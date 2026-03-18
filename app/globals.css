@@ -142,11 +142,46 @@
     }
 }
 
- .styza-thinking {
+/* Owl Mascot Animations */
+@keyframes owlFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes owlWiggle {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-2deg); }
+  75%  { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes owlBubble {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.animate-owl-float {
+  animation: owlFloat 3s ease-in-out infinite;
+}
+
+.animate-owl-wiggle {
+  animation: owlWiggle 400ms ease-in-out;
+}
+
+.animate-owl-bubble {
+  animation: owlBubble 250ms ease-out forwards;
+}
+
+.styza-thinking {
   animation: owlPulse 1.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-owl-float,
+  .animate-owl-wiggle,
+  .animate-owl-bubble {
+    animation: none !important;
+  }
   .styza-thinking {
     animation: none !important;
     filter: drop-shadow(0 0 14px #38bdf8);

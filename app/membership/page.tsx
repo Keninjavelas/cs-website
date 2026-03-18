@@ -16,7 +16,7 @@ export default function MembershipPage() {
       {/* Two Types of Membership */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         {/* IEEE Global Membership */}
-        <Card className="border-2">
+        <Card className="border-2 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
           <CardHeader>
             <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
               <ExternalLink className="h-6 w-6 text-primary" />
@@ -64,7 +64,7 @@ export default function MembershipPage() {
         </Card>
 
         {/* Chapter Membership */}
-        <Card className="border-2 border-primary">
+        <Card className="border-2 border-primary hover:shadow-xl hover:shadow-primary/20 transition-all duration-300">
           <CardHeader>
             <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
               <Users className="h-6 w-6 text-primary" />

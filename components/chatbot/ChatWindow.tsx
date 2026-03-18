@@ -269,6 +269,11 @@ export default function ChatWindow({
         <p className="text-xs text-gray-500 mt-2 text-center">
           Press Enter to send
         </p>
+        {inputValue.length > 400 && (
+          <p className={`text-xs text-right mt-1 ${inputValue.length >= 490 ? "text-red-500" : "text-gray-400"}`}>
+            {500 - inputValue.length} chars left
+          </p>
+        )}
       </div>
     </div>
   );

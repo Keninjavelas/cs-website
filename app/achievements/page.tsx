@@ -94,7 +94,7 @@ export default async function AchievementsPage() {
           {achievements.map((achievement) => (
             <div
               key={achievement.id}
-              className="rounded-lg overflow-hidden border border-border bg-card hover:border-primary/50 transition-colors"
+              className="rounded-lg overflow-hidden border border-border bg-card hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300"
             >
               {/* Media Gallery */}
               {achievement.media && achievement.media.length > 0 && (

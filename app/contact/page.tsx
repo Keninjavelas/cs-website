@@ -149,7 +149,7 @@ export default function ContactPage() {
         {/* Contact Info Section */}
         <div className="space-y-6">
           {/* Address Card */}
-          <Card className="border-primary/20">
+          <Card className="border-primary/20 hover:border-primary/40 hover:shadow-md transition-all duration-200">
             <CardHeader>
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-2">
                 <MapPin className="h-6 w-6 text-primary" />
@@ -169,7 +169,7 @@ export default function ContactPage() {
           </Card>
 
           {/* Email Card */}
-          <Card className="border-primary/20">
+          <Card className="border-primary/20 hover:border-primary/40 hover:shadow-md transition-all duration-200">
             <CardHeader>
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-2">
                 <Mail className="h-6 w-6 text-primary" />
@@ -191,7 +191,7 @@ export default function ContactPage() {
           </Card>
 
           {/* Social Links Card */}
-          <Card className="border-primary/20">
+          <Card className="border-primary/20 hover:border-primary/40 hover:shadow-md transition-all duration-200">
             <CardHeader>
               <CardTitle>Connect With Us</CardTitle>
             </CardHeader>

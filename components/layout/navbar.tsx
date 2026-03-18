@@ -61,32 +61,32 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-[#0B1120] backdrop-blur supports-[backdrop-filter]:bg-[#0B1120]/95 border-b border-white/10 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-24 sm:h-[128px]">
+        <div className="flex justify-between items-center h-20 sm:h-24">
           
           {/* LEFT SECTION: Brand Block */}
           <Link href="/" className="flex items-center gap-4 sm:gap-5 group">
             {/* College Emblem */}
-            <div className="relative w-16 h-16 sm:w-[100px] sm:h-[100px] flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
               <Image
                 src="/assets/college-emblem.png"
                 alt="HKBK College of Engineering"
                 fill
-                sizes="(max-width: 640px) 64px, 100px"
+                sizes="(max-width: 640px) 56px, 80px"
                 className="object-contain"
                 priority
               />
             </div>
 
             {/* Vertical Divider */}
-            <div className="w-px h-14 sm:h-[88px] bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+            <div className="w-px h-12 sm:h-16 bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
 
             {/* IEEE CS Chapter Logo */}
-            <div className="relative w-16 h-16 sm:w-[100px] sm:h-[100px] flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
               <Image
                 src="/assets/logo.jpeg"
                 alt="IEEE Computer Society Chapter"
                 fill
-                sizes="(max-width: 640px) 64px, 100px"
+                sizes="(max-width: 640px) 56px, 80px"
                 className="object-contain"
                 priority
               />
@@ -188,10 +188,10 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "block px-3 py-2 rounded-md text-base font-medium transition-colors",
+                  "block px-3 py-2 rounded-md text-base font-medium transition-colors border-l-2",
                   pathname === link.href
-                    ? "bg-primary text-white"
-                    : "text-gray-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white border-primary"
+                    : "text-gray-300 hover:bg-white/10 hover:text-white border-transparent"
                 )}
               >
                 {link.label}
@@ -204,10 +204,10 @@ export function Navbar() {
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "block px-3 py-2 rounded-md text-base font-medium transition-colors",
+                  "block px-3 py-2 rounded-md text-base font-medium transition-colors border-l-2",
                   pathname.startsWith("/admin")
-                    ? "bg-primary text-white"
-                    : "text-gray-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white border-primary"
+                    : "text-gray-300 hover:bg-white/10 hover:text-white border-transparent"
                 )}
               >
                 <div className="flex items-center gap-2">
