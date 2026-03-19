@@ -3,6 +3,9 @@ import { ArrowRight, Users, Award, Zap, CheckCircle2, Globe, Presentation } from
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createSupabaseServer } from "@/lib/supabase-ssr";
+import HeroParallax from "@/components/hero-parallax";
+import CountUp from "@/components/count-up";
+import RotatingWords from "@/components/rotating-words";
 
 export const dynamic = "force-dynamic";
 
@@ -44,20 +47,37 @@ export default async function HomePage() {
 
       <div className="relative z-10 flex flex-col">
         {/* Hero Section */}
-        <section className="relative py-20 lg:py-24 min-h-screen flex items-center">
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <HeroParallax>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-24">
             <div className="max-w-4xl mx-auto">
-              <div className="backdrop-blur-md bg-white/[0.03] rounded-2xl border border-white/10 p-8 sm:p-12 shadow-2xl">
+              {/* Radial glow behind card */}
+              <div
+                className="absolute inset-0 -z-10 pointer-events-none"
+                aria-hidden="true"
+                style={{
+                  background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(56,189,248,0.12) 0%, transparent 70%)",
+                }}
+              />
+              <div className="backdrop-blur-md bg-white/[0.03] rounded-2xl border border-white/10 p-8 sm:p-12 shadow-2xl relative">
+                {/* HUD corner brackets */}
+                <span className="hud-corner hud-corner-tl" aria-hidden="true" />
+                <span className="hud-corner hud-corner-tr" aria-hidden="true" />
+                <span className="hud-corner hud-corner-bl" aria-hidden="true" />
+                <span className="hud-corner hud-corner-br" aria-hidden="true" />
                 <div className="text-center">
                   <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 border border-primary/30 shadow-lg animate-fade-in">
                     <Zap className="h-4 w-4" />
                     <span>Official IEEE CS Student Chapter</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 animate-fade-in-delay-1">
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4 animate-fade-in-delay-1">
                     <span className="text-white drop-shadow-lg">Advancing Technology</span>
-                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-primary mt-2 drop-shadow-lg animate-gradient">For Humanity</span>
+                    <span className="block text-[#38bdf8] mt-2" style={{ textShadow: "0 0 10px rgba(56,189,248,0.5)" }}>For Humanity</span>
                   </h1>
+
+                  <p className="text-base sm:text-lg text-sky-300/80 font-medium mb-6 animate-fade-in-delay-1">
+                    Empowering <RotatingWords />
+                  </p>
 
                   <p className="text-lg sm:text-xl text-gray-200 mb-8 max-w-2xl mx-auto drop-shadow-md animate-slide-up-delay-2">
                     Join the IEEE Computer Society Student Chapter - where innovation
@@ -92,7 +112,7 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-        </section>
+        </HeroParallax>
 
         {/* About IEEE Computer Society */}
         <section className="py-16 lg:py-24 bg-black/35">
@@ -107,47 +127,23 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border border-primary/20 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Globe className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Global Network</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Access a worldwide community of computing professionals and students aligned with IEEE's vision for technological advancement.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-primary/20 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Award className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Technical Excellence</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Develop expertise through rigorous technical programs, certifications, and hands-on projects across emerging computing domains.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-primary/20 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Zap className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Professional Growth</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Advance your career through networking, mentorship, industry partnerships, and professional development opportunities.
-                </p>
-              </CardContent>
-            </Card>
+            {[
+              { icon: Globe, title: "Global Network", body: "Access a worldwide community of computing professionals and students aligned with IEEE's vision for technological advancement." },
+              { icon: Award, title: "Technical Excellence", body: "Develop expertise through rigorous technical programs, certifications, and hands-on projects across emerging computing domains." },
+              { icon: Zap, title: "Professional Growth", body: "Advance your career through networking, mentorship, industry partnerships, and professional development opportunities." },
+            ].map(({ icon: Icon, title, body }, i) => (
+              <Card key={title} className="glass-card border-0" style={{ animationDelay: `${i * 0.1}s` }}>
+                <CardHeader>
+                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{body}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -165,47 +161,23 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Users className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Community</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Foster a collaborative environment where students learn, share, and grow together through peer-to-peer knowledge exchange.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Award className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Excellence</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Promote technical excellence through workshops, competitions, and industry interactions that push boundaries.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Zap className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Innovation</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Drive innovation by providing platforms for students to explore emerging technologies and create impactful solutions.
-                </p>
-              </CardContent>
-            </Card>
+            {[
+              { icon: Users, title: "Community", body: "Foster a collaborative environment where students learn, share, and grow together through peer-to-peer knowledge exchange." },
+              { icon: Award, title: "Excellence", body: "Promote technical excellence through workshops, competitions, and industry interactions that push boundaries." },
+              { icon: Zap, title: "Innovation", body: "Drive innovation by providing platforms for students to explore emerging technologies and create impactful solutions." },
+            ].map(({ icon: Icon, title, body }) => (
+              <Card key={title} className="glass-card border-0">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{body}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -232,7 +204,7 @@ export default async function HomePage() {
                   Chapter Established
                 </CardTitle>
                 <span className="text-xs text-primary font-semibold">
-                  2026
+                  <CountUp end={2026} duration={1200} />
                 </span>
               </CardHeader>
               <CardContent>
@@ -251,7 +223,7 @@ export default async function HomePage() {
                   Core Team Appointed
                 </CardTitle>
                 <span className="text-xs text-primary font-semibold">
-                  2026
+                  <CountUp end={2026} duration={1400} />
                 </span>
               </CardHeader>
               <CardContent>
@@ -270,7 +242,7 @@ export default async function HomePage() {
                   Official Website Launched
                 </CardTitle>
                 <span className="text-xs text-primary font-semibold">
-                  2026
+                  <CountUp end={2026} duration={1600} />
                 </span>
               </CardHeader>
               <CardContent>
@@ -289,7 +261,7 @@ export default async function HomePage() {
                   Inaugural Technical Session
                 </CardTitle>
                 <span className="text-xs text-primary font-semibold">
-                  2026
+                  <CountUp end={2026} duration={1800} />
                 </span>
               </CardHeader>
               <CardContent>

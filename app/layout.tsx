@@ -4,6 +4,12 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import OwlMascot from "@/components/chatbot/OwlMascot";
+import ScrollProgress from "@/components/scroll-progress";
+import CursorTrail from "@/components/cursor-trail";
+import AnnouncementTicker from "@/components/announcement-ticker";
+import TypingEasterEgg from "@/components/typing-easter-egg";
+import IntroScreen from "@/components/intro-screen";
+import { createSupabaseServer } from "@/lib/supabase-ssr";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,11 +88,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Fetch latest announcements for ticker
+  const supabase = await createSupabaseServer();
+  const { data: tickerItems } = await supabase
+    .from("announcements")
+    .select("id, title, slug")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false })
+    .limit(5);
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -121,7 +136,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} antialiased min-h-screen flex flex-col`} suppressHydrationWarning>
+        <ScrollProgress />
+        <CursorTrail />
+        <TypingEasterEgg />
+        <IntroScreen />
         <Navbar />
+        <AnnouncementTicker items={tickerItems ?? []} />
         <main className="flex-1">{children}</main>
         <Footer />
         <OwlMascot />

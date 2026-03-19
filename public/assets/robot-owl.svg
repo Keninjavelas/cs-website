@@ -1,66 +1,153 @@
-<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Body -->
-  <ellipse cx="30" cy="42" rx="16" ry="14" fill="url(#bodyGradient)" />
-  <ellipse cx="30" cy="42" rx="12" ry="10" fill="url(#bodyShade)" />
-  
-  <!-- Head -->
-  <circle cx="30" cy="20" r="14" fill="url(#headGradient)" />
-  <circle cx="30" cy="20" r="10" fill="url(#headShade)" />
-  
-  <!-- Ears/Antenna -->
-  <path d="M22 12 L18 6" stroke="url(#antennaGradient)" stroke-width="2" stroke-linecap="round" />
-  <path d="M38 12 L42 6" stroke="url(#antennaGradient)" stroke-width="2" stroke-linecap="round" />
-  <circle cx="18" cy="6" r="1.5" fill="#E2E8F0" />
-  <circle cx="42" cy="6" r="1.5" fill="#E2E8F0" />
-  
-  <!-- Eyes -->
-  <g>
-    <circle cx="25" cy="18" r="4" fill="#0F172A" />
-    <circle cx="25" cy="18" r="2" fill="#38BDF8" />
-    <circle cx="26" cy="17" r="0.8" fill="white" opacity="0.9" />
-  </g>
-  <g>
-    <circle cx="35" cy="18" r="4" fill="#0F172A" />
-    <circle cx="35" cy="18" r="2" fill="#38BDF8" />
-    <circle cx="36" cy="17" r="0.8" fill="white" opacity="0.9" />
-  </g>
-  
-  <!-- Beak -->
-  <path d="M28 24 L32 24 L30 28 Z" fill="#E2E8F0" />
-  
-  <!-- Wings -->
-  <path d="M14 32 C 8 32, 6 40, 12 44" stroke="url(#wingGradient)" stroke-width="2.5" stroke-linecap="round" fill="none" />
-  <path d="M46 32 C 52 32, 54 40, 48 44" stroke="url(#wingGradient)" stroke-width="2.5" stroke-linecap="round" fill="none" />
-  
-  <!-- Tech details -->
-  <circle cx="26" cy="42" r="0.8" fill="#1F4ED8" opacity="0.6" />
-  <circle cx="34" cy="42" r="0.8" fill="#1F4ED8" opacity="0.6" />
-  <circle cx="30" cy="46" r="0.8" fill="#1F4ED8" opacity="0.6" />
-  
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bodyGradient" x1="30" y1="28" x2="30" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0A66C2" />
-      <stop offset="1" stop-color="#1F4ED8" />
+    <!-- Body gradient -->
+    <linearGradient id="bodyG" x1="40" y1="38" x2="40" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a3a6b"/>
+      <stop offset="100%" stop-color="#0a1f45"/>
     </linearGradient>
-    <linearGradient id="bodyShade" x1="30" y1="32" x2="30" y2="52" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F172A" opacity="0.3" />
-      <stop offset="1" stop-color="transparent" />
+    <!-- Head gradient -->
+    <linearGradient id="headG" x1="40" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e4d8c"/>
+      <stop offset="100%" stop-color="#0d2a5e"/>
     </linearGradient>
-    <linearGradient id="headGradient" x1="30" y1="6" x2="30" y2="34" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0A66C2" />
-      <stop offset="1" stop-color="#1F4ED8" />
+    <!-- Wing gradient left -->
+    <linearGradient id="wingL" x1="8" y1="38" x2="22" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a3a6b"/>
+      <stop offset="100%" stop-color="#0a1f45"/>
     </linearGradient>
-    <linearGradient id="headShade" x1="30" y1="10" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F172A" opacity="0.3" />
-      <stop offset="1" stop-color="transparent" />
+    <!-- Wing gradient right -->
+    <linearGradient id="wingR" x1="72" y1="38" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a3a6b"/>
+      <stop offset="100%" stop-color="#0a1f45"/>
     </linearGradient>
-    <linearGradient id="antennaGradient" x1="20" y1="9" x2="20" y2="3" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0A66C2" />
-      <stop offset="1" stop-color="#1F4ED8" />
+    <!-- Eye glow -->
+    <radialGradient id="eyeGlowL" cx="27" cy="24" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeGlowR" cx="53" cy="24" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Chest badge gradient -->
+    <linearGradient id="badgeG" x1="40" y1="52" x2="40" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
     </linearGradient>
-    <linearGradient id="wingGradient" x1="14" y1="32" x2="12" y2="44" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0A66C2" />
-      <stop offset="1" stop-color="#1F4ED8" />
+    <!-- Panel highlight -->
+    <linearGradient id="panelH" x1="40" y1="8" x2="40" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <!-- Drop shadow filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="eyeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- ── LEFT WING ── -->
+  <path d="M22 44 C18 40, 10 38, 8 44 C6 50, 10 60, 16 64 C18 65, 20 64, 21 62 L22 56 Z"
+    fill="url(#wingL)" stroke="#0ea5e9" stroke-width="0.6" stroke-opacity="0.4"/>
+  <!-- Wing panel lines -->
+  <path d="M14 46 C12 50, 12 56, 15 60" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <path d="M17 44 C15 49, 15 57, 18 62" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.3" stroke-linecap="round"/>
+
+  <!-- ── RIGHT WING ── -->
+  <path d="M58 44 C62 40, 70 38, 72 44 C74 50, 70 60, 64 64 C62 65, 60 64, 59 62 L58 56 Z"
+    fill="url(#wingR)" stroke="#0ea5e9" stroke-width="0.6" stroke-opacity="0.4"/>
+  <!-- Wing panel lines -->
+  <path d="M66 46 C68 50, 68 56, 65 60" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <path d="M63 44 C65 49, 65 57, 62 62" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.3" stroke-linecap="round"/>
+
+  <!-- ── BODY ── -->
+  <path d="M22 56 C22 44, 26 38, 40 38 C54 38, 58 44, 58 56 C58 66, 52 74, 40 74 C28 74, 22 66, 22 56 Z"
+    fill="url(#bodyG)" stroke="#1e4d8c" stroke-width="0.8"/>
+  <!-- Body highlight panel -->
+  <path d="M30 42 C28 46, 28 54, 30 60 C32 64, 36 66, 40 66 C44 66, 48 64, 50 60 C52 54, 52 46, 50 42"
+    fill="none" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.2"/>
+  <!-- Body center line -->
+  <line x1="40" y1="40" x2="40" y2="70" stroke="#38bdf8" stroke-width="0.4" stroke-opacity="0.15"/>
+  <!-- Horizontal body panels -->
+  <path d="M28 50 Q40 52 52 50" stroke="#38bdf8" stroke-width="0.4" stroke-opacity="0.2" fill="none"/>
+  <path d="M27 58 Q40 60 53 58" stroke="#38bdf8" stroke-width="0.4" stroke-opacity="0.2" fill="none"/>
+
+  <!-- ── CHEST BADGE (IEEE CS) ── -->
+  <rect x="33" y="52" width="14" height="10" rx="2" fill="url(#badgeG)" opacity="0.9"/>
+  <rect x="34" y="53" width="12" height="8" rx="1.5" fill="none" stroke="#7dd3fc" stroke-width="0.5" stroke-opacity="0.6"/>
+  <!-- CS text in badge -->
+  <text x="40" y="59.5" text-anchor="middle" font-family="monospace" font-size="4.5" font-weight="bold" fill="#e0f2fe" letter-spacing="0.5">CS</text>
+
+  <!-- ── TALONS ── -->
+  <path d="M32 73 L29 77 M32 73 L32 77 M32 73 L35 77" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/>
+  <path d="M48 73 L45 77 M48 73 L48 77 M48 73 L51 77" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/>
+
+  <!-- ── HEAD ── -->
+  <ellipse cx="40" cy="24" rx="18" ry="17" fill="url(#headG)" stroke="#1e4d8c" stroke-width="0.8"/>
+  <!-- Head highlight -->
+  <ellipse cx="40" cy="18" rx="10" ry="6" fill="url(#panelH)"/>
+  <!-- Head panel lines -->
+  <path d="M28 20 Q40 22 52 20" stroke="#38bdf8" stroke-width="0.4" stroke-opacity="0.2" fill="none"/>
+  <path d="M26 28 Q40 30 54 28" stroke="#38bdf8" stroke-width="0.4" stroke-opacity="0.2" fill="none"/>
+
+  <!-- ── EAR TUFTS ── -->
+  <path d="M26 10 L22 4 L28 8 Z" fill="#1a3a6b" stroke="#0ea5e9" stroke-width="0.6" stroke-opacity="0.7"/>
+  <path d="M54 10 L58 4 L52 8 Z" fill="#1a3a6b" stroke="#0ea5e9" stroke-width="0.6" stroke-opacity="0.7"/>
+
+  <!-- ── ANTENNA ── -->
+  <line x1="40" y1="7" x2="40" y2="2" stroke="#38bdf8" stroke-width="1" stroke-linecap="round" stroke-opacity="0.8"/>
+  <circle cx="40" cy="2" r="1.5" fill="#38bdf8" filter="url(#glow)"/>
+  <!-- Antenna side arms -->
+  <line x1="40" y1="4" x2="36" y2="3" stroke="#38bdf8" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.5"/>
+  <line x1="40" y1="4" x2="44" y2="3" stroke="#38bdf8" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.5"/>
+  <circle cx="36" cy="3" r="0.8" fill="#7dd3fc" opacity="0.7"/>
+  <circle cx="44" cy="3" r="0.8" fill="#7dd3fc" opacity="0.7"/>
+
+  <!-- ── EYE SOCKETS ── -->
+  <circle cx="27" cy="24" r="7.5" fill="#060f1e"/>
+  <circle cx="53" cy="24" r="7.5" fill="#060f1e"/>
+  <!-- Eye socket rim -->
+  <circle cx="27" cy="24" r="7.5" fill="none" stroke="#0ea5e9" stroke-width="0.8" stroke-opacity="0.5"/>
+  <circle cx="53" cy="24" r="7.5" fill="none" stroke="#0ea5e9" stroke-width="0.8" stroke-opacity="0.5"/>
+
+  <!-- ── EYES (hexagonal iris) ── -->
+  <!-- Left eye glow -->
+  <circle cx="27" cy="24" r="6" fill="url(#eyeGlowL)" filter="url(#eyeGlow)" opacity="0.6"/>
+  <!-- Left iris hex -->
+  <polygon points="27,18.5 31,21 31,27 27,29.5 23,27 23,21" fill="#0c2a52" stroke="#38bdf8" stroke-width="0.8"/>
+  <!-- Left pupil -->
+  <circle cx="27" cy="24" r="2.8" fill="#38bdf8"/>
+  <circle cx="27" cy="24" r="1.4" fill="#0ea5e9"/>
+  <!-- Left eye specular -->
+  <circle cx="25.5" cy="22.5" r="1" fill="white" opacity="0.9"/>
+  <circle cx="28.5" cy="25.5" r="0.5" fill="white" opacity="0.4"/>
+
+  <!-- Right eye glow -->
+  <circle cx="53" cy="24" r="6" fill="url(#eyeGlowR)" filter="url(#eyeGlow)" opacity="0.6"/>
+  <!-- Right iris hex -->
+  <polygon points="53,18.5 57,21 57,27 53,29.5 49,27 49,21" fill="#0c2a52" stroke="#38bdf8" stroke-width="0.8"/>
+  <!-- Right pupil -->
+  <circle cx="53" cy="24" r="2.8" fill="#38bdf8"/>
+  <circle cx="53" cy="24" r="1.4" fill="#0ea5e9"/>
+  <!-- Right eye specular -->
+  <circle cx="51.5" cy="22.5" r="1" fill="white" opacity="0.9"/>
+  <circle cx="54.5" cy="25.5" r="0.5" fill="white" opacity="0.4"/>
+
+  <!-- ── BEAK ── -->
+  <path d="M36 31 L44 31 L40 37 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.5"/>
+  <line x1="36" y1="31" x2="44" y2="31" stroke="#94a3b8" stroke-width="0.4" stroke-opacity="0.6"/>
+
+  <!-- ── FACE PANEL DETAILS ── -->
+  <!-- Cheek dots -->
+  <circle cx="20" cy="26" r="1" fill="#38bdf8" opacity="0.4"/>
+  <circle cx="60" cy="26" r="1" fill="#38bdf8" opacity="0.4"/>
+  <!-- Forehead sensor -->
+  <rect x="37" y="11" width="6" height="3" rx="1" fill="#0ea5e9" opacity="0.3" stroke="#38bdf8" stroke-width="0.4"/>
+  <circle cx="40" cy="12.5" r="0.8" fill="#38bdf8" opacity="0.8"/>
 </svg>

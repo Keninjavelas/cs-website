@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/EmptyState";
 import { safeFetchQuery, getErrorMessage } from "@/lib/safe-fetch";
 
@@ -55,13 +54,30 @@ export default async function AnnouncementsPage() {
   const hasError = result.error !== null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4">Announcements</h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Stay updated with the latest news and updates from IEEE CS.
-        </p>
+    <div className="relative min-h-screen">
+      {/* Hero Banner */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-24">
+        <div
+          className="absolute top-0 left-1/3 w-80 h-80 rounded-full pointer-events-none"
+          aria-hidden="true"
+          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%)", filter: "blur(60px)" }}
+        />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
+            <span className="relative inline-block">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-cyan-400">
+                Announcements
+              </span>
+              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 rounded-full" />
+            </span>
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Stay updated with the latest news and updates from IEEE CS.
+          </p>
+        </div>
       </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
 
       {hasError ? (
         <EmptyState
@@ -83,18 +99,13 @@ export default async function AnnouncementsPage() {
       ) : (
         <div className="space-y-6">
           {announcements.map((announcement) => (
-            <Link
-              key={announcement.id}
-              href={`/announcements/${announcement.slug}`}
-            >
-              <Card className="border-primary/20 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full">
-                <CardContent className="pt-6 pb-6">
-                  <h2 className="text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                    {announcement.title}
-                  </h2>
-                  <p className="text-muted-foreground mb-4">
-                    {getExcerpt(announcement.content)}
-                  </p>
+            <Link key={announcement.id} href={`/announcements/${announcement.slug}`}>
+              <div className="glass-card rounded-xl p-6 cursor-pointer hover:-translate-y-1 transition-all duration-300">
+                <h2 className="text-2xl font-semibold mb-2 hover:text-primary transition-colors">
+                  {announcement.title}
+                </h2>
+                <p className="text-muted-foreground mb-4">{getExcerpt(announcement.content)}</p>
+                <div className="flex items-center justify-between">
                   <p className="text-sm text-muted-foreground">
                     {new Date(announcement.created_at).toLocaleDateString("en-US", {
                       year: "numeric",
@@ -102,15 +113,14 @@ export default async function AnnouncementsPage() {
                       day: "numeric",
                     })}
                   </p>
-                  <p className="text-sm text-primary mt-3 font-medium">
-                    Read More →
-                  </p>
-                </CardContent>
-              </Card>
+                  <p className="text-sm text-primary font-medium">Read More →</p>
+                </div>
+              </div>
             </Link>
           ))}
         </div>
       )}
+    </div>
     </div>
   );
 }

@@ -22,7 +22,14 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const checkAdminStatus = async () => {
@@ -59,7 +66,12 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0B1120] backdrop-blur supports-[backdrop-filter]:bg-[#0B1120]/95 border-b border-white/10 shadow-lg">
+    <header className={[
+      "sticky top-0 z-50 border-b transition-all duration-300",
+      scrolled
+        ? "bg-[#0B1120]/95 backdrop-blur-xl border-primary/20 shadow-[0_1px_20px_rgba(56,189,248,0.08)]"
+        : "bg-[#0B1120] backdrop-blur border-white/10 shadow-lg",
+    ].join(" ")}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 sm:h-24">
           
