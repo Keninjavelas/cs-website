@@ -11,6 +11,21 @@ const STATS = [
   { icon: Sparkles, label: "Active Since", value: 1, suffix: " year" },
 ];
 
+const MISSION_POINTS = [
+  "Provide platforms for students to explore emerging technologies",
+  "Facilitate knowledge sharing through technical workshops and seminars",
+  "Connect students with industry professionals and mentors",
+  "Organise hackathons and competitions to showcase skills",
+  "Build a supportive community of tech enthusiasts",
+];
+
+const WHAT_WE_DO = [
+  { emoji: "🛠️", title: "Technical Workshops", body: "Hands-on sessions covering latest technologies, programming languages, frameworks, and industry best practices." },
+  { emoji: "💻", title: "Hackathons", body: "Organise and participate in coding competitions that challenge creativity and problem-solving skills." },
+  { emoji: "🎤", title: "Guest Lectures", body: "Invite industry experts and researchers to share insights on trending topics and career paths." },
+  { emoji: "🤝", title: "Networking Events", body: "Connect students with peers, alumni, and professionals for mentorship and career opportunities." },
+];
+
 export default function AboutPage() {
   return (
     <div className="relative min-h-screen">
@@ -21,11 +36,6 @@ export default function AboutPage() {
           aria-hidden="true"
           style={{ background: "radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%)", filter: "blur(60px)" }}
         />
-        <div
-          className="absolute bottom-0 left-1/4 w-72 h-72 rounded-full pointer-events-none"
-          aria-hidden="true"
-          style={{ background: "radial-gradient(circle, rgba(129,140,248,0.07) 0%, transparent 70%)", filter: "blur(60px)" }}
-        />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-4 py-1.5 rounded-full text-sm font-medium mb-6">
             <Info className="h-4 w-4" />
@@ -34,9 +44,7 @@ export default function AboutPage() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
             About{" "}
             <span className="relative inline-block">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-cyan-400">
-                IEEE CS
-              </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-cyan-400">IEEE CS</span>
               <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 rounded-full" />
             </span>
           </h1>
@@ -65,147 +73,122 @@ export default function AboutPage() {
 
         {/* What is IEEE CS */}
         <section className="glass-card rounded-xl p-8">
-          <div className="flex items-start gap-5">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Info className="h-6 w-6 text-primary" />
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <Info className="h-5 w-5 text-primary" />
             </div>
-            <div>
-              <h2 className="text-3xl font-bold mb-4">What is IEEE Computer Society?</h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  The IEEE Computer Society is the world&apos;s premier organization for computing professionals, bringing together
-                  technologists, researchers, educators, and students from around the globe.
-                </p>
-                <p>
-                  Our Student Chapter brings the benefits of this global network to our campus, providing opportunities for
-                  learning, networking, and professional development in computer science and related fields.
-                </p>
-                <p>
-                  This is the official website of the IEEE Computer Society Student Chapter, operating under IEEE governance
-                  and standards to advance technology for humanity.
-                </p>
-              </div>
-            </div>
+            <h2 className="text-2xl font-bold">What is IEEE Computer Society?</h2>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { label: "Founded", value: "1946", sub: "Over 75 years of advancing computing" },
+              { label: "Members", value: "60K+", sub: "Computing professionals worldwide" },
+              { label: "Publications", value: "100+", sub: "Journals, magazines, and conference proceedings" },
+            ].map(({ label, value, sub }) => (
+              <div key={label} className="bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                <p className="text-3xl font-bold text-[#38bdf8] mb-1">{value}</p>
+                <p className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-1">{label}</p>
+                <p className="text-xs text-muted-foreground">{sub}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-muted-foreground leading-relaxed mt-6">
+            Our Student Chapter brings the benefits of this global network to HKBK campus, providing opportunities for learning, networking, and professional development in computer science and related fields.
+          </p>
         </section>
 
         {/* Mission */}
         <section className="glass-card rounded-xl p-8">
-          <div className="flex items-start gap-5">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Target className="h-6 w-6 text-primary" />
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <Target className="h-5 w-5 text-primary" />
             </div>
-            <div>
-              <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  To foster technical excellence and innovation through collaborative learning, hands-on workshops, and
-                  exposure to cutting-edge technologies. We aim to:
-                </p>
-                <ul className="space-y-2 ml-4">
-                  {[
-                    "Provide platforms for students to explore emerging technologies",
-                    "Facilitate knowledge sharing through technical workshops and seminars",
-                    "Connect students with industry professionals and mentors",
-                    "Organize hackathons and competitions to showcase skills",
-                    "Build a supportive community of tech enthusiasts",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="text-primary mt-1">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            <h2 className="text-2xl font-bold">Our Mission</h2>
+          </div>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            To foster technical excellence and innovation through collaborative learning, hands-on workshops, and exposure to cutting-edge technologies.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {MISSION_POINTS.map((point) => (
+              <div key={point} className="flex items-start gap-3 bg-white/5 rounded-lg p-3">
+                <span className="text-primary mt-0.5 flex-shrink-0">✓</span>
+                <span className="text-sm text-muted-foreground">{point}</span>
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
         {/* Vision */}
         <section className="glass-card rounded-xl p-8">
-          <div className="flex items-start gap-5">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Sparkles className="h-6 w-6 text-primary" />
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <Sparkles className="h-5 w-5 text-primary" />
             </div>
-            <div>
-              <h2 className="text-3xl font-bold mb-4">Our Vision</h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  To be the leading student organization that empowers the next generation of technology leaders through
-                  excellence in education, innovation, and community engagement.
-                </p>
-                <p>
-                  We envision a campus where every student interested in computer science has access to resources, mentorship,
-                  and opportunities to grow both technically and professionally.
-                </p>
-              </div>
+            <h2 className="text-2xl font-bold">Our Vision</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+              <p className="text-sm font-semibold text-primary mb-2 uppercase tracking-wider">Short Term</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Establish a vibrant campus community where every CS student has access to resources, mentorship, and opportunities to grow technically and professionally.
+              </p>
+            </div>
+            <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+              <p className="text-sm font-semibold text-primary mb-2 uppercase tracking-wider">Long Term</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Be the leading student organisation that empowers the next generation of technology leaders through excellence in education, innovation, and community engagement.
+              </p>
             </div>
           </div>
         </section>
 
         {/* What We Do */}
         <section>
-          <div className="flex items-start gap-5 mb-8">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Users2 className="h-6 w-6 text-primary" />
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <Users2 className="h-5 w-5 text-primary" />
             </div>
-            <h2 className="text-3xl font-bold">What We Do</h2>
+            <h2 className="text-2xl font-bold">What We Do</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              { title: "Technical Workshops", body: "Hands-on sessions covering latest technologies, programming languages, frameworks, and industry best practices." },
-              { title: "Hackathons", body: "Organize and participate in coding competitions that challenge creativity and problem-solving skills." },
-              { title: "Guest Lectures", body: "Invite industry experts and researchers to share insights on trending topics and career paths." },
-              { title: "Networking Events", body: "Connect students with peers, alumni, and professionals for mentorship and career opportunities." },
-            ].map(({ title, body }) => (
-              <div key={title} className="glass-card rounded-xl p-6">
-                <h3 className="text-xl font-semibold mb-3 text-white">{title}</h3>
-                <p className="text-muted-foreground">{body}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {WHAT_WE_DO.map(({ emoji, title, body }) => (
+              <div key={title} className="glass-card rounded-xl p-6 flex items-start gap-4 hover:border-primary/30 transition-colors">
+                <span className="text-3xl flex-shrink-0" aria-hidden="true">{emoji}</span>
+                <div>
+                  <h3 className="font-semibold text-white mb-2">{title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
         {/* Gradient divider */}
-        <div
-          className="h-px w-full"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }}
-        />
+        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }} />
 
-        {/* FAQ Section */}
+        {/* FAQ */}
         <section>
           <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <HelpCircle className="h-6 w-6 text-primary" />
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <HelpCircle className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
-              <p className="text-muted-foreground text-sm mt-1">Everything you need to know about IEEE CS HKBK</p>
+              <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
+              <p className="text-muted-foreground text-sm mt-0.5">Everything you need to know about IEEE CS HKBK</p>
             </div>
           </div>
           <FAQ />
         </section>
 
-        {/* Gradient divider */}
-        <div
-          className="h-px w-full"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }}
-        />
+        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }} />
 
-        {/* CTA Banner */}
+        {/* CTA */}
         <section className="relative overflow-hidden glass-card rounded-2xl p-10 text-center">
-          {/* Background glow */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            aria-hidden="true"
-            style={{ background: "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(56,189,248,0.07) 0%, transparent 70%)" }}
-          />
-          {/* Corner brackets */}
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(56,189,248,0.07) 0%, transparent 70%)" }} />
           <span className="hud-corner hud-corner-tl" aria-hidden="true" />
           <span className="hud-corner hud-corner-tr" aria-hidden="true" />
           <span className="hud-corner hud-corner-bl" aria-hidden="true" />
           <span className="hud-corner hud-corner-br" aria-hidden="true" />
-
           <div className="relative">
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-4 py-1.5 rounded-full text-sm font-medium mb-5">
               <Sparkles className="h-4 w-4" />
@@ -214,7 +197,6 @@ export default function AboutPage() {
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to be part of something great?</h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
               Whether you&apos;re a first-year student or a final-year engineer, there&apos;s a place for you in IEEE CS HKBK.
-              Join us and start building your future today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild className="group bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 px-8">

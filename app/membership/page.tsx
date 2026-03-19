@@ -129,20 +129,23 @@ export default function MembershipPage() {
 
       {/* About IEEE */}
       <section>
-        <h2 className="text-3xl font-bold mb-6 text-center">About IEEE</h2>
-        <div className="glass-card rounded-xl p-8 max-w-3xl mx-auto space-y-4 text-muted-foreground">
-          <p>
-            IEEE (Institute of Electrical and Electronics Engineers) is the world&apos;s largest
-            technical professional organization dedicated to advancing technology for the benefit of humanity.
-          </p>
-          <p>
-            The IEEE Computer Society is IEEE&apos;s largest society, bringing together computing
-            professionals from all areas of computing. With over 60,000 members worldwide,
-            it provides resources, leadership opportunities, and a community for those passionate about computing technology.
-          </p>
-          <p>
-            Our Student Chapter is part of this global network, bringing these opportunities
-            to our campus and providing a bridge between academic learning and professional excellence.
+        <h2 className="text-2xl font-bold mb-6 text-center">About IEEE</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          {[
+            { value: "400K+", label: "Members Worldwide", sub: "Professionals across 160+ countries" },
+            { value: "60K+", label: "CS Society Members", sub: "The largest IEEE society" },
+            { value: "1884", label: "Founded", sub: "Over 140 years of advancing technology" },
+          ].map(({ value, label, sub }) => (
+            <div key={label} className="glass-card rounded-xl p-6 text-center">
+              <p className="text-3xl font-bold text-[#38bdf8] mb-1">{value}</p>
+              <p className="text-sm font-semibold text-white mb-1">{label}</p>
+              <p className="text-xs text-muted-foreground">{sub}</p>
+            </div>
+          ))}
+        </div>
+        <div className="glass-card rounded-xl p-6 max-w-3xl mx-auto">
+          <p className="text-muted-foreground leading-relaxed text-sm">
+            IEEE (Institute of Electrical and Electronics Engineers) is the world&apos;s largest technical professional organisation dedicated to advancing technology for the benefit of humanity. Our Student Chapter is part of this global network, bridging academic learning and professional excellence.
           </p>
         </div>
       </section>

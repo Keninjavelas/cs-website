@@ -2,39 +2,12 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Trophy, Filter, CheckCircle2, Users, Globe, Presentation } from "lucide-react";
+import { Sparkles, Trophy, Filter, Flag } from "lucide-react";
 import { MediaGallery } from "@/components/media-gallery";
 import CountUp from "@/components/count-up";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { type Achievement } from "./page";
-
-const MILESTONES = [
-  {
-    icon: CheckCircle2,
-    title: "Chapter Established",
-    year: "2026",
-    description: "Official IEEE Computer Society Student Chapter formation at HKBK College of Engineering.",
-  },
-  {
-    icon: Users,
-    title: "Core Team Appointed",
-    year: "2026",
-    description: "Executive committee and faculty advisors onboarded to lead the chapter.",
-  },
-  {
-    icon: Globe,
-    title: "Official Website Launched",
-    year: "2026",
-    description: "Digital presence established for chapter activities, events, and announcements.",
-  },
-  {
-    icon: Presentation,
-    title: "Inaugural Technical Session",
-    year: "2026",
-    description: "First chapter event conducted successfully, marking the start of our technical journey.",
-  },
-];
 
 interface Props {
   achievements: Achievement[];
@@ -49,6 +22,10 @@ const cardVariants = {
     transition: { duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] },
   }),
 };
+
+const MILESTONES = [
+  { year: "2026", title: "Chapter Founded", desc: "IEEE Computer Society Student Chapter officially established at HKBK College of Engineering — the beginning of our journey." },
+];
 
 export default function AchievementsClient({ achievements, error }: Props) {
   // Derive unique years for filter tabs
@@ -165,52 +142,72 @@ export default function AchievementsClient({ achievements, error }: Props) {
         )}
 
         {/* ── Foundational Milestones ── */}
-        <motion.section
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <div className="flex items-center gap-3 mb-8">
+        <section className="mb-16">
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <Flag className="h-5 w-5 text-cyan-400" />
             <h2 className="text-2xl font-semibold">Foundational Milestones</h2>
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-bold">
-              {MILESTONES.length}
-            </span>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {MILESTONES.map(({ icon: Icon, title, year, description }, i) => (
-              <motion.div
-                key={title}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-40px" }}
-                variants={cardVariants}
-                className="glass-card rounded-xl p-6 flex flex-col gap-3 group relative overflow-hidden"
-              >
-                {/* Top accent */}
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />
-
-                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Icon className="h-5 w-5 text-primary" />
+          <div className="relative">
+            {/* Vertical line */}
+            <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/40 via-indigo-500/30 to-transparent" aria-hidden="true" />
+            <div className="space-y-8">
+              {MILESTONES.map((m, i) => {
+                const isRight = i % 2 === 0;
+                return (
+                  <motion.div
+                    key={m.title}
+                    custom={i}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-40px" }}
+                    variants={cardVariants}
+                    className={[
+                      "relative flex items-start gap-4 sm:gap-0",
+                      isRight ? "sm:flex-row" : "sm:flex-row-reverse",
+                    ].join(" ")}
+                  >
+                    {/* Card */}
+                    <div className={["sm:w-[calc(50%-2rem)]", isRight ? "sm:pr-8 pl-10 sm:pl-0" : "sm:pl-8 pl-10 sm:pr-0"].join(" ")}>
+                      <div className="glass-card rounded-xl p-5 border border-white/10 hover:border-cyan-500/30 transition-colors group">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/25 mb-2">
+                          {m.year}
+                        </span>
+                        <h3 className="font-semibold text-base mb-1 group-hover:text-cyan-400 transition-colors">{m.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p>
+                      </div>
+                    </div>
+                    {/* Dot on the line */}
+                    <div className="absolute left-4 sm:left-1/2 top-5 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 border-2 border-[#0a0f1e] z-10" aria-hidden="true" />
+                    {/* Spacer for opposite side */}
+                    <div className="hidden sm:block sm:w-[calc(50%-2rem)]" />
+                  </motion.div>
+                );
+              })}
+            </div>
+            {/* Upcoming placeholder */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="relative flex items-start gap-4 sm:gap-0 sm:flex-row mt-8"
+            >
+              <div className="sm:w-[calc(50%-2rem)] pl-10 sm:pl-0 sm:pr-8">
+                <div className="glass-card rounded-xl p-5 border border-dashed border-white/20 text-center">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 mb-2">
+                    Coming Soon
+                  </span>
+                  <h3 className="font-semibold text-base mb-1 text-white/60">More Milestones Ahead</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    We&apos;re just getting started. Stay tuned as we build our legacy together.
+                  </p>
                 </div>
-
-                <div>
-                  <span className="text-xs font-semibold text-primary/80 tracking-wide">{year}</span>
-                  <h3 className="text-base font-bold mt-0.5 group-hover:text-primary transition-colors leading-tight">
-                    {title}
-                  </h3>
-                </div>
-
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                  {description}
-                </p>
-              </motion.div>
-            ))}
+              </div>
+              <div className="absolute left-4 sm:left-1/2 top-5 -translate-x-1/2 w-3 h-3 rounded-full bg-indigo-400/50 border-2 border-dashed border-indigo-400 z-10" aria-hidden="true" />
+              <div className="hidden sm:block sm:w-[calc(50%-2rem)]" />
+            </motion.div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Divider */}
         <div
