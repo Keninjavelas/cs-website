@@ -50,14 +50,6 @@ export const executiveCommittee: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/mohammad-zuhaib-wani/",
     github: "#",
   },
-  {
-    name: "Shaikh Mohd Amaan",
-    role: "Design Head",
-    image: "/team/amaan.png",
-    description: "Crafting the visual identity and design excellence for IEEE CS. Passionate about creating compelling graphics and innovative designs that elevate the chapter's brand and member experience.",
-    linkedin: "https://www.linkedin.com/in/shaikh-mohd-amaan-7a9416343/",
-    github: "#",
-  },
 ];
 
 export const facultyAdvisors: TeamMember[] = [

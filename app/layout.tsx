@@ -18,6 +18,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ieee-cs-hkbk.vercel.app"),
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   title: {
     default: "IEEE Computer Society | HKBK College of Engineering",
     template: "%s | IEEE CS HKBK",

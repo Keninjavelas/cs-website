@@ -1,11 +1,15 @@
 import { ExternalLink, Users, FileText, ArrowRight } from "lucide-react";
+import { InnerPageBackground } from "@/components/layout/InnerPageBackground";
+import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllustration";
 import { NewsletterCard } from "@/components/newsletter/newsletter-card";
 
 export default function MembershipPage() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative isolate min-h-screen overflow-hidden">
+      <InnerPageBackground variant="membership" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-28">
+        <InnerPageHeroIllustration variant="membership" />
         <div
           className="absolute top-0 right-1/3 w-96 h-96 rounded-full pointer-events-none"
           aria-hidden="true"
@@ -30,10 +34,10 @@ export default function MembershipPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
 
       {/* Two Types of Membership */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+      <div className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         {/* IEEE Global Membership */}
         <div className="glass-card rounded-xl p-8">
           <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -105,12 +109,12 @@ export default function MembershipPage() {
       </div>
 
       {/* Newsletter */}
-      <div className="mt-8 mb-16">
+      <div className="inner-section-glass rounded-[2rem] border border-white/10 p-6 sm:p-8 mt-8 mb-16">
         <NewsletterCard />
       </div>
 
       {/* Important Note */}
-      <div className="glass-card rounded-xl p-6 mb-16">
+      <div className="glass-card inner-section-strong rounded-[2rem] p-6 mb-16">
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
             <FileText className="h-5 w-5 text-primary" />
@@ -128,7 +132,9 @@ export default function MembershipPage() {
       </div>
 
       {/* About IEEE */}
-      <section>
+      <div className="inner-divider" />
+
+      <section className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8 mt-16">
         <h2 className="text-2xl font-bold mb-6 text-center">About IEEE</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           {[
@@ -149,7 +155,7 @@ export default function MembershipPage() {
           </p>
         </div>
       </section>
-    </div>
+      </div>
     </div>
   );
 }

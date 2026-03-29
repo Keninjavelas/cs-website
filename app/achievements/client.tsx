@@ -2,8 +2,10 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Trophy, Filter, Flag } from "lucide-react";
+import { ArrowRight, CalendarDays, Filter, Flag, Sparkles, Trophy, X } from "lucide-react";
 import { MediaGallery } from "@/components/media-gallery";
+import { InnerPageBackground } from "@/components/layout/InnerPageBackground";
+import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllustration";
 import CountUp from "@/components/count-up";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -35,6 +37,7 @@ export default function AchievementsClient({ achievements, error }: Props) {
   }, [achievements]);
 
   const [activeYear, setActiveYear] = useState<string>("All");
+  const [selectedAchievement, setSelectedAchievement] = useState<Achievement | null>(null);
 
   const filtered = useMemo(
     () =>
@@ -47,7 +50,9 @@ export default function AchievementsClient({ achievements, error }: Props) {
   const isEmpty = achievements.length === 0;
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative isolate min-h-screen overflow-hidden">
+      <InnerPageBackground variant="achievements" />
+      <InnerPageHeroIllustration variant="achievements" />
       {/* ── Hero Banner ── */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-28">
         {/* Background glow orbs */}
@@ -107,7 +112,7 @@ export default function AchievementsClient({ achievements, error }: Props) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         {/* ── Stats Bar ── */}
         {!isEmpty && (
           <motion.div
@@ -119,7 +124,7 @@ export default function AchievementsClient({ achievements, error }: Props) {
             {[
               { label: "Achievements", value: achievements.length, suffix: "+" },
               { label: "Years Active", value: Math.max(years.length, 1), suffix: "" },
-              { label: "Media Items", value: achievements.reduce((acc, a) => acc + (a.media?.length ?? 0), 0), suffix: "+" },
+              { label: "Milestones", value: MILESTONES.length, suffix: "+" },
             ].map(({ label, value, suffix }) => (
               <div
                 key={label}
@@ -142,7 +147,7 @@ export default function AchievementsClient({ achievements, error }: Props) {
         )}
 
         {/* ── Foundational Milestones ── */}
-        <section className="mb-16">
+        <section className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8 mb-16">
           <div className="flex items-center justify-center gap-3 mb-8">
             <Flag className="h-5 w-5 text-cyan-400" />
             <h2 className="text-2xl font-semibold">Foundational Milestones</h2>
@@ -210,10 +215,7 @@ export default function AchievementsClient({ achievements, error }: Props) {
         </section>
 
         {/* Divider */}
-        <div
-          className="h-px w-full mb-16"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }}
-        />
+        <div className="inner-divider" />
 
         {/* ── Empty State ── */}
         {isEmpty && !error ? (
@@ -270,17 +272,18 @@ export default function AchievementsClient({ achievements, error }: Props) {
             )}
 
             {/* ── Achievement Cards Grid ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filtered.map((achievement, i) => (
-                <motion.div
-                  key={achievement.id}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-60px" }}
-                  variants={cardVariants}
-                  className="glass-card rounded-xl overflow-hidden flex flex-col group relative"
-                >
+            <div className="inner-section-glass rounded-[2rem] border border-white/10 p-6 sm:p-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filtered.map((achievement, i) => (
+                  <motion.div
+                    key={achievement.id}
+                    custom={i}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-60px" }}
+                    variants={cardVariants}
+                    className="glass-card rounded-xl overflow-hidden flex flex-col group relative"
+                  >
                   {/* Top accent line */}
                   <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />
 
@@ -309,12 +312,22 @@ export default function AchievementsClient({ achievements, error }: Props) {
                       {achievement.title}
                     </h3>
 
-                    <p className="text-foreground/70 leading-relaxed text-sm flex-1">
+                    <p className="text-foreground/70 leading-relaxed text-sm line-clamp-4 flex-1">
                       {achievement.description}
                     </p>
+
+                    <Button
+                      variant="outline"
+                      className="mt-5 gap-2 self-start"
+                      onClick={() => setSelectedAchievement(achievement)}
+                    >
+                      View Details
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
                   </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                ))}
+              </div>
             </div>
 
             {/* No results for filter */}
@@ -326,6 +339,66 @@ export default function AchievementsClient({ achievements, error }: Props) {
           </>
         )}
       </div>
+
+      {selectedAchievement && (
+        <div
+          className="fixed inset-0 z-50 bg-[#020617]/85 backdrop-blur-sm px-4 py-8 overflow-y-auto"
+          onClick={() => setSelectedAchievement(null)}
+        >
+          <div className="max-w-3xl mx-auto">
+            <div
+              className="glass-card rounded-2xl border border-white/10 overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.24em] text-cyan-300/80 mb-1">
+                    Achievement Details
+                  </p>
+                  <h2 className="text-2xl font-bold text-white">
+                    {selectedAchievement.title}
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setSelectedAchievement(null)}
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors flex items-center justify-center"
+                  aria-label="Close achievement details"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="p-6 space-y-6">
+                <div className="flex flex-wrap gap-3 text-sm">
+                  {selectedAchievement.year && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/25 font-medium">
+                      {selectedAchievement.year}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                    <CalendarDays className="h-4 w-4 text-primary" />
+                    Added to chapter highlights
+                  </span>
+                </div>
+
+                {selectedAchievement.media && selectedAchievement.media.length > 0 && (
+                  <div className="space-y-3">
+                    <h3 className="text-lg font-semibold text-white">Gallery</h3>
+                    <MediaGallery media={selectedAchievement.media} />
+                  </div>
+                )}
+
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold text-white">Full Details</h3>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line">
+                    {selectedAchievement.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

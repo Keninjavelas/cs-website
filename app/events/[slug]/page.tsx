@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Calendar, MapPin, Users, Clock, ArrowLeft, AlertCircle } from "lucide-react";
@@ -9,7 +9,38 @@ import { formatDate, formatDateTime } from "@/lib/utils";
 import { createSupabaseServer } from "@/lib/supabase-ssr";
 import { EventRegistrationForm } from "@/components/events/event-registration-form";
 import { MediaGallery } from "@/components/media-gallery";
+import { MISPLACED_EVENT_SLUGS } from "@/lib/curated-content";
+import { extractEventWebsite } from "@/lib/event-content";
+import {
+  isPlaceholderEventDate,
+  isPlaceholderEventLocation,
+} from "@/lib/event-placeholders";
 import { type MediaItem } from "@/lib/media-upload";
+
+export const dynamic = "force-dynamic";
+
+function renderDescriptionWithLinks(text: string) {
+  const urlPattern = /(https?:\/\/[^\s]+)/g;
+  const parts = text.split(urlPattern);
+
+  return parts.map((part, index) => {
+    if (/^https?:\/\/[^\s]+$/.test(part)) {
+      return (
+        <a
+          key={`${part}-${index}`}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline underline-offset-4 break-all hover:text-cyan-300 transition-colors"
+        >
+          {part}
+        </a>
+      );
+    }
+
+    return <span key={`${part}-${index}`}>{part}</span>;
+  });
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -58,7 +89,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const eventTitle = event.title;
-  const eventDescription = event.description.slice(0, 160);
+  const { cleanDescription } = extractEventWebsite(event.description);
+  const eventDescription = cleanDescription.slice(0, 160);
   const eventImage = event.image_url || "/assets/college-emblem.png";
 
   return {
@@ -89,6 +121,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EventDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (MISPLACED_EVENT_SLUGS.includes(slug)) {
+    redirect("/achievements");
+  }
+
   const supabase = await createSupabaseServer();
 
   // Try to fetch from Supabase first
@@ -115,7 +152,7 @@ export default async function EventDetailPage({ params }: PageProps) {
       
       eventMedia = mediaData || [];
     }
-  } catch (err) {
+  } catch {
     // Silently handle errors
   }
 
@@ -126,21 +163,36 @@ export default async function EventDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const event = localEvent!;
+  const event = supabaseEvent
+    ? {
+        title: supabaseEvent.title,
+        description: supabaseEvent.description,
+        date: supabaseEvent.event_date,
+        location: supabaseEvent.location,
+        image: supabaseEvent.image_url || "/assets/college-emblem.png",
+        category: "Chapter Event",
+      }
+    : localEvent!;
   const hasSupabaseData = !!supabaseEvent;
+  const { cleanDescription, websiteUrl } = extractEventWebsite(event.description);
 
-  const isUpcoming = new Date(event.date) > new Date();
+  const hasRealEventDate = !isPlaceholderEventDate(event.date);
+  const hasRealEventLocation = !isPlaceholderEventLocation(event.location);
+  const isUpcoming = hasRealEventDate ? new Date(event.date!) > new Date() : true;
+  const eventDateLabel = hasRealEventDate ? formatDateTime(event.date!) : "Date to be announced";
+  const eventDateShortLabel = hasRealEventDate ? formatDate(event.date!) : "To be announced";
+  const eventLocationLabel = hasRealEventLocation ? event.location! : "Venue to be announced";
 
   // JSON-LD structured data for Event
   const eventSchema = {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
-    description: event.description,
-    startDate: event.date,
+    description: cleanDescription,
+    ...(hasRealEventDate ? { startDate: event.date } : {}),
     location: {
       "@type": "Place",
-      name: event.location,
+      name: eventLocationLabel,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bangalore",
@@ -210,11 +262,11 @@ export default async function EventDetailPage({ params }: PageProps) {
         <div className="flex flex-wrap gap-4 text-muted-foreground">
           <div className="flex items-center">
             <Calendar className="h-5 w-5 mr-2" />
-            {formatDateTime(event.date)}
+            {eventDateLabel}
           </div>
           <div className="flex items-center">
             <MapPin className="h-5 w-5 mr-2" />
-            {event.location}
+            {eventLocationLabel}
           </div>
           {event.capacity && (
             <div className="flex items-center">
@@ -234,8 +286,17 @@ export default async function EventDetailPage({ params }: PageProps) {
             </CardHeader>
             <CardContent className="prose prose-invert max-w-none">
               <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                {event.description}
+                {renderDescriptionWithLinks(cleanDescription)}
               </p>
+              {websiteUrl && (
+                <div className="mt-6">
+                  <Button asChild variant="outline" className="gap-2">
+                    <a href={websiteUrl} target="_blank" rel="noopener noreferrer">
+                      Visit Event Website
+                    </a>
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -274,11 +335,11 @@ export default async function EventDetailPage({ params }: PageProps) {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Event Date</span>
-                      <span className="font-medium">{formatDate(event.date)}</span>
+                      <span className="font-medium">{eventDateShortLabel}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Location</span>
-                      <span className="font-medium">{event.location}</span>
+                      <span className="font-medium">{eventLocationLabel}</span>
                     </div>
                     {event.capacity && (
                       <div className="flex justify-between">

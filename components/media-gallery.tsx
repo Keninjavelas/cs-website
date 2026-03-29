@@ -138,12 +138,15 @@ function Lightbox({ media, currentIndex, onClose, onPrev, onNext }: LightboxProp
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+      className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center"
       onClick={onClose}
     >
       {/* Close Button */}
       <button
-        onClick={onClose}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
         className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
         aria-label="Close"
       >

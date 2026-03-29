@@ -72,60 +72,63 @@ export function Navbar() {
         ? "bg-[#0B1120]/95 backdrop-blur-xl border-primary/20 shadow-[0_1px_20px_rgba(56,189,248,0.08)]"
         : "bg-[#0B1120] backdrop-blur border-white/10 shadow-lg",
     ].join(" ")}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-2 sm:px-3 lg:px-4">
         <div className="flex justify-between items-center h-20 sm:h-24">
-          
-          {/* LEFT SECTION: Brand Block */}
-          <Link href="/" className="flex items-center gap-4 sm:gap-5 group">
-            {/* College Emblem */}
-            <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
-              <Image
-                src="/assets/college-emblem.png"
-                alt="HKBK College of Engineering"
-                fill
-                sizes="(max-width: 640px) 56px, 80px"
-                className="object-contain"
-                priority
-              />
-            </div>
+          <div className="flex items-center gap-3 sm:gap-5 min-w-0 flex-1">
+            <Link
+              href="/"
+              className="flex items-center flex-shrink-0 transition-opacity duration-200 hover:opacity-90 mr-1 sm:mr-4"
+              aria-label="HKBK College of Engineering home"
+            >
+              <div className="relative w-14 h-14 sm:w-20 sm:h-20">
+                <Image
+                  src="/assets/college-emblem.png"
+                  alt="HKBK College of Engineering"
+                  fill
+                  sizes="(max-width: 640px) 56px, 80px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            </Link>
 
-            {/* Vertical Divider */}
-            <div className="w-px h-12 sm:h-16 bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+            <div className="w-px h-12 sm:h-16 bg-gradient-to-b from-transparent via-white/20 to-transparent flex-shrink-0" />
 
-            {/* IEEE CS Chapter Logo */}
-            <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
-              <Image
-                src="/assets/logo.jpeg"
-                alt="IEEE Computer Society Chapter"
-                fill
-                sizes="(max-width: 640px) 56px, 80px"
-                className="object-contain"
-                priority
-              />
-            </div>
+            <Link href="/" className="flex items-center gap-3 sm:gap-4 group min-w-0">
+              <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0 transition-opacity duration-200 group-hover:opacity-90">
+                <Image
+                  src="/assets/logo.jpeg"
+                  alt="IEEE Computer Society Chapter"
+                  fill
+                  sizes="(max-width: 640px) 56px, 80px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
 
-            {/* IEEE CS Text Block */}
-            <div className="hidden md:flex flex-col justify-center ml-1">
-              <p className="text-xs uppercase tracking-wider text-gray-400 font-medium leading-tight">
-                IEEE Computer Society
-              </p>
-              <h1 className="text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">
-                HKBK Student Chapter
-              </h1>
-            </div>
+              <div className="hidden md:flex flex-col justify-center min-w-0">
+                <p className="text-xs uppercase tracking-wider text-gray-400 font-medium leading-tight">
+                  IEEE Computer Society
+                </p>
+                <h1 className="text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">
+                  HKBK Student Chapter
+                </h1>
+              </div>
 
-            {/* Tablet shortened text */}
-            <div className="hidden sm:flex md:hidden flex-col justify-center ml-1">
-              <p className="text-xs uppercase tracking-wider text-gray-400 font-medium leading-tight">
-                IEEE CS
-              </p>
-              <h1 className="text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">HKBK</h1>
-            </div>
-          </Link>
+              <div className="hidden sm:flex md:hidden flex-col justify-center min-w-0">
+                <p className="text-xs uppercase tracking-wider text-gray-400 font-medium leading-tight">
+                  IEEE CS
+                </p>
+                <h1 className="text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">
+                  HKBK
+                </h1>
+              </div>
+            </Link>
+          </div>
 
           {/* RIGHT SECTION: Navigation */}
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1 justify-end">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

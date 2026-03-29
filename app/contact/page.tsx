@@ -14,6 +14,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { InnerPageBackground } from "@/components/layout/InnerPageBackground";
+import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllustration";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -131,9 +133,11 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative isolate min-h-screen overflow-hidden">
+      <InnerPageBackground variant="contact" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-28">
+        <InnerPageHeroIllustration variant="contact" />
         <div
           className="absolute top-0 left-1/4 w-96 h-96 rounded-full pointer-events-none"
           aria-hidden="true"
@@ -158,9 +162,9 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+      <div className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
         {/* Contact Info Section */}
         <div className="space-y-6">
           {/* Address Card */}
@@ -320,8 +324,10 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <div className="inner-divider" />
+
       {/* Google Map Section */}
-      <section className="mt-12">
+      <section className="inner-section-glass rounded-[2rem] border border-white/10 p-6 sm:p-8 mt-12">
         <h2 className="text-3xl font-bold mb-6 text-center">Find Us on the Map</h2>
         <div className="glass-card rounded-xl overflow-hidden">
           <div className="relative w-full h-[450px] bg-muted">

@@ -4,8 +4,11 @@
  */
 
 import { createSupabaseServer } from "@/lib/supabase-ssr";
+import { FALLBACK_ACHIEVEMENTS } from "@/lib/curated-content";
 import { type MediaItem } from "@/lib/media-upload";
 import AchievementsClient from "./client";
+
+export const dynamic = "force-dynamic";
 
 export interface Achievement {
   id: string;
@@ -35,17 +38,45 @@ export default async function AchievementsPage() {
       fetchError = "Failed to load achievements";
     } else {
       achievements = data || [];
-      for (const a of achievements) {
+
+      const achievementIds = achievements.map((achievement) => achievement.id);
+
+      if (achievementIds.length > 0) {
         const { data: mediaData } = await supabase
           .from("media")
           .select("*")
-          .eq("achievement_id", a.id)
+          .in("achievement_id", achievementIds)
           .order("display_order", { ascending: true });
-        a.media = mediaData || [];
+
+        const mediaByAchievement = new Map<string, MediaItem[]>();
+
+        for (const item of mediaData || []) {
+          if (!item.achievement_id) continue;
+
+          const existing = mediaByAchievement.get(item.achievement_id) || [];
+          existing.push(item);
+          mediaByAchievement.set(item.achievement_id, existing);
+        }
+
+        achievements = achievements.map((achievement) => ({
+          ...achievement,
+          media: mediaByAchievement.get(achievement.id) || [],
+        }));
       }
     }
   } catch {
     fetchError = "An unexpected error occurred";
+  }
+
+  for (const fallbackAchievement of FALLBACK_ACHIEVEMENTS) {
+    const alreadyPresent = achievements.some(
+      (achievement) =>
+        achievement.title.toLowerCase() === fallbackAchievement.title.toLowerCase()
+    );
+
+    if (!alreadyPresent) {
+      achievements.unshift(fallbackAchievement);
+    }
   }
 
   return <AchievementsClient achievements={achievements} error={fetchError} />;

@@ -15,7 +15,15 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0B1120] border-t border-white/10 mt-auto">
+    <footer className="relative isolate z-30 bg-[#08111f]/98 backdrop-blur-xl border-t border-primary/20 shadow-[0_-8px_40px_rgba(2,6,23,0.65)] mt-auto">
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(56,189,248,0.06) 0%, transparent 28%), radial-gradient(circle at top center, rgba(56,189,248,0.08), transparent 42%)",
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
 

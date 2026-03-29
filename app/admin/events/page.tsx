@@ -110,9 +110,11 @@ export default async function AdminEventsPage() {
                           Registrations
                         </Button>
                       </Link>
-                      <Button variant="outline" size="sm" disabled>
-                        Edit
-                      </Button>
+                      <Link href={`/admin/events/${event.id}`}>
+                        <Button variant="outline" size="sm">
+                          Edit
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                 </CardContent>

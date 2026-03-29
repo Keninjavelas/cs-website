@@ -4,6 +4,8 @@ import { Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { FlipCard, FlipEffect } from "@/components/team/FlipCard";
 import { FacultyCard } from "@/components/team/FacultyCard";
+import { InnerPageBackground } from "@/components/layout/InnerPageBackground";
+import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllustration";
 import { executiveCommittee, facultyAdvisors } from "@/data/team";
 import CountUp from "@/components/count-up";
 
@@ -32,9 +34,11 @@ const cardVariants = {
 
 export default function TeamPage() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative isolate min-h-screen overflow-hidden">
+      <InnerPageBackground variant="team" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-28">
+        <InnerPageHeroIllustration variant="team" />
         {/* Left glow */}
         <div
           className="absolute top-0 left-1/4 w-96 h-96 rounded-full pointer-events-none"
@@ -97,9 +101,9 @@ export default function TeamPage() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         {/* Executive Committee */}
-        <section className="mb-16">
+        <section className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8 mb-16">
           <div className="flex items-center justify-center gap-3 mb-8">
             <h2 className="text-2xl font-semibold">Executive Committee</h2>
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 text-xs font-bold">
@@ -132,13 +136,10 @@ export default function TeamPage() {
         </section>
 
         {/* Gradient divider */}
-        <div
-          className="h-px w-full mb-16"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }}
-        />
+        <div className="inner-divider" />
 
         {/* Faculty Advisors */}
-        <section>
+        <section className="inner-section-glass rounded-[2rem] border border-white/10 p-6 sm:p-8">
           <div className="flex items-center justify-center gap-3 mb-8">
             <h2 className="text-2xl font-semibold">Faculty Advisors</h2>
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 text-xs font-bold">

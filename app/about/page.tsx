@@ -1,6 +1,6 @@
-import { Info, Target, Users2, Sparkles, HelpCircle, ArrowRight, CalendarDays, UserCheck, Cpu } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Info, Target, Users2, Sparkles, HelpCircle, CalendarDays, UserCheck, Cpu } from "lucide-react";
+import { InnerPageBackground } from "@/components/layout/InnerPageBackground";
+import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllustration";
 import CountUp from "@/components/count-up";
 import FAQ from "@/components/about/faq";
 
@@ -28,9 +28,11 @@ const WHAT_WE_DO = [
 
 export default function AboutPage() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative isolate min-h-screen overflow-hidden">
+      <InnerPageBackground variant="about" />
       {/* Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#050a19] via-[#0a0f1e] to-transparent py-20 lg:py-28">
+        <InnerPageHeroIllustration variant="about" />
         <div
           className="absolute top-0 right-1/3 w-96 h-96 rounded-full pointer-events-none"
           aria-hidden="true"
@@ -54,10 +56,10 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
 
         {/* Stats Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 -mt-6">
+        <div className="inner-section-soft rounded-[2rem] border border-white/10 p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 -mt-6">
           {STATS.map(({ icon: Icon, label, value, prefix, suffix }) => (
             <div key={label} className="glass-card rounded-xl p-5 text-center group hover:border-primary/30 transition-colors">
               <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-primary/20 transition-colors">
@@ -72,7 +74,7 @@ export default function AboutPage() {
         </div>
 
         {/* What is IEEE CS */}
-        <section className="glass-card rounded-xl p-8">
+        <section className="glass-card inner-section-glass rounded-xl p-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
               <Info className="h-5 w-5 text-primary" />
@@ -98,7 +100,7 @@ export default function AboutPage() {
         </section>
 
         {/* Mission */}
-        <section className="glass-card rounded-xl p-8">
+        <section className="glass-card inner-section-soft rounded-xl p-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
               <Target className="h-5 w-5 text-primary" />
@@ -119,7 +121,7 @@ export default function AboutPage() {
         </section>
 
         {/* Vision */}
-        <section className="glass-card rounded-xl p-8">
+        <section className="glass-card inner-section-strong rounded-xl p-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
               <Sparkles className="h-5 w-5 text-primary" />
@@ -143,7 +145,7 @@ export default function AboutPage() {
         </section>
 
         {/* What We Do */}
-        <section>
+        <section className="inner-section-soft rounded-[2rem] border border-white/10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
               <Users2 className="h-5 w-5 text-primary" />
@@ -164,10 +166,10 @@ export default function AboutPage() {
         </section>
 
         {/* Gradient divider */}
-        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }} />
+        <div className="inner-divider" />
 
         {/* FAQ */}
-        <section>
+        <section className="inner-section-glass rounded-[2rem] border border-white/10 p-6 sm:p-8">
           <div className="flex items-center gap-4 mb-8">
             <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
               <HelpCircle className="h-5 w-5 text-primary" />
@@ -178,38 +180,6 @@ export default function AboutPage() {
             </div>
           </div>
           <FAQ />
-        </section>
-
-        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(129,140,248,0.3), transparent)" }} />
-
-        {/* CTA */}
-        <section className="relative overflow-hidden glass-card rounded-2xl p-10 text-center">
-          <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(56,189,248,0.07) 0%, transparent 70%)" }} />
-          <span className="hud-corner hud-corner-tl" aria-hidden="true" />
-          <span className="hud-corner hud-corner-tr" aria-hidden="true" />
-          <span className="hud-corner hud-corner-bl" aria-hidden="true" />
-          <span className="hud-corner hud-corner-br" aria-hidden="true" />
-          <div className="relative">
-            <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-4 py-1.5 rounded-full text-sm font-medium mb-5">
-              <Sparkles className="h-4 w-4" />
-              JOIN THE CHAPTER
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to be part of something great?</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
-              Whether you&apos;re a first-year student or a final-year engineer, there&apos;s a place for you in IEEE CS HKBK.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="group bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 px-8">
-                <Link href="/membership" className="flex items-center gap-2">
-                  Join IEEE CS
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="border-white/20 hover:border-white/40 text-white hover:bg-white/5 px-8">
-                <Link href="/contact">Get in Touch</Link>
-              </Button>
-            </div>
-          </div>
         </section>
 
       </div>
