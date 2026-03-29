@@ -49,7 +49,7 @@ export default async function EventsPage() {
   ];
 
   const formatEventDate = (eventDate: string | null) => {
-    if (isPlaceholderEventDate(eventDate)) {
+    if (!eventDate || isPlaceholderEventDate(eventDate)) {
       return "Date to be announced";
     }
 

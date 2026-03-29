@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -125,36 +129,6 @@ const stats = [
   { value: "2026", label: "HKBK Founded" },
 ];
 
-const sectionMotion: Record<SectionId, object> = {
-  hero: { opacity: 1, y: 0, scale: 1 },
-  about: { opacity: 1, y: 0, transition: { duration: 0.65, ease: "easeOut" } },
-  join: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-  events: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-  announcements: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-  newsletter: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.55, ease: "easeOut" },
-  },
-};
-
-const sectionInitial: Record<SectionId, object> = {
-  hero: { opacity: 1, y: 0, scale: 1 },
-  about: { opacity: 0, y: 42 },
-  join: { opacity: 0, y: 54 },
-  events: { opacity: 0, y: 46, scale: 0.98 },
-  announcements: { opacity: 0, x: 54 },
-  newsletter: { opacity: 0, scale: 0.96 },
-};
-
 export default function HomeExperience({
   latestAnnouncements,
   featuredEvents,
@@ -206,7 +180,7 @@ export default function HomeExperience({
   };
 
   const formatEventDate = (eventDate?: string | null) => {
-    if (isPlaceholderEventDate(eventDate)) {
+    if (!eventDate || isPlaceholderEventDate(eventDate)) {
       return "Date to be announced";
     }
 
@@ -265,12 +239,7 @@ export default function HomeExperience({
       </div>
 
       <div className="relative z-10 flex flex-col">
-        <motion.section
-          id="hero"
-          initial={sectionInitial.hero}
-          animate={sectionMotion.hero}
-          className="scroll-mt-24"
-        >
+        <section id="hero" className="scroll-mt-24">
           <HeroParallax>
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-24">
               <div className="max-w-4xl mx-auto">
@@ -337,15 +306,9 @@ export default function HomeExperience({
               </div>
             </div>
           </HeroParallax>
-        </motion.section>
+        </section>
 
-        <motion.section
-          id="about"
-          initial={sectionInitial.about}
-          whileInView={sectionMotion.about}
-          viewport={{ once: true, margin: "-15%" }}
-          className="py-16 lg:py-24 bg-black/35 scroll-mt-24"
-        >
+        <section id="about" className="py-16 lg:py-24 bg-black/35 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -402,15 +365,9 @@ export default function HomeExperience({
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section
-          id="join"
-          initial={sectionInitial.join}
-          whileInView={sectionMotion.join}
-          viewport={{ once: true, margin: "-12%" }}
-          className="py-16 lg:py-24 bg-black/25 scroll-mt-24"
-        >
+        <section id="join" className="py-16 lg:py-24 bg-black/25 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
@@ -450,15 +407,9 @@ export default function HomeExperience({
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section
-          id="announcements"
-          initial={sectionInitial.announcements}
-          whileInView={sectionMotion.announcements}
-          viewport={{ once: true, margin: "-12%" }}
-          className="py-16 lg:py-24 bg-black/30 scroll-mt-24"
-        >
+        <section id="announcements" className="py-16 lg:py-24 bg-black/30 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-4 mb-10">
               <div>
@@ -513,15 +464,9 @@ export default function HomeExperience({
               </div>
             )}
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section
-          id="events"
-          initial={sectionInitial.events}
-          whileInView={sectionMotion.events}
-          viewport={{ once: true, margin: "-12%" }}
-          className="py-16 lg:py-24 bg-black/20 scroll-mt-24"
-        >
+        <section id="events" className="py-16 lg:py-24 bg-black/20 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-4 mb-10">
               <div>
@@ -614,13 +559,10 @@ export default function HomeExperience({
               </div>
             )}
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section
+        <section
           id="newsletter"
-          initial={sectionInitial.newsletter}
-          whileInView={sectionMotion.newsletter}
-          viewport={{ once: true, margin: "-10%" }}
           className="py-12 bg-black/25 border-y border-white/5 scroll-mt-24"
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -643,7 +585,7 @@ export default function HomeExperience({
               </Link>
             </Button>
           </div>
-        </motion.section>
+        </section>
 
       </div>
     </div>

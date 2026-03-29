@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Calendar, MapPin, Users, Clock, ArrowLeft, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getEventBySlug, getUpcomingEvents } from "@/data/events";
+import { getEventBySlug, getUpcomingEvents, type Event } from "@/data/events";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { createSupabaseServer } from "@/lib/supabase-ssr";
 import { EventRegistrationForm } from "@/components/events/event-registration-form";
@@ -163,8 +163,9 @@ export default async function EventDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const event = supabaseEvent
+  const event: Event = supabaseEvent
     ? {
+        slug: supabaseEvent.slug,
         title: supabaseEvent.title,
         description: supabaseEvent.description,
         date: supabaseEvent.event_date,
