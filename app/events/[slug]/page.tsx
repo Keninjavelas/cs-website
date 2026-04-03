@@ -261,7 +261,7 @@ export default async function EventDetailPage({ params }: PageProps) {
 
       {/* Event Media Gallery */}
       <div className="mb-8">
-        {eventMedia.length > 0 ? (
+        {!usePosterFit && eventMedia.length > 0 ? (
           <MediaGallery media={eventMedia} />
         ) : (
           <div
