@@ -29,6 +29,7 @@ import {
   getEventDisplayDateRange,
   getEventDisplayImage,
   getEventDisplayLocation,
+  isAiIgniteEvent,
 } from "@/lib/event-overrides";
 import {
   isPlaceholderEventDate,
@@ -219,6 +220,7 @@ export default function HomeExperience({
       dateLabel: dateOverride.longLabel ?? formatEventDate(displayDate),
       displayLocation,
       displayImage,
+      usePosterFit: isAiIgniteEvent({ title: event.title, slug: event.slug }),
     };
   };
 
@@ -526,7 +528,7 @@ export default function HomeExperience({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {featuredEvents.map((event, index) => {
                   const { cleanDescription } = extractEventWebsite(event.description);
-                  const { dateLabel, displayLocation, displayImage } = getEventCardMeta(event);
+                  const { dateLabel, displayLocation, displayImage, usePosterFit } = getEventCardMeta(event);
 
                   return (
                     <motion.div
@@ -538,13 +540,13 @@ export default function HomeExperience({
                     >
                       <Link href={`/events/${event.slug}`} className="group block h-full">
                         <article className="glass-card rounded-2xl overflow-hidden h-full border border-white/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-1">
-                          <div className="relative h-52 overflow-hidden">
+                          <div className={`relative overflow-hidden ${usePosterFit ? "h-72 bg-black" : "h-52"}`}>
                             {displayImage ? (
                               <Image
                                 src={displayImage}
                                 alt={event.title}
                                 fill
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                className={`transition-transform duration-500 ${usePosterFit ? "object-contain" : "object-cover group-hover:scale-105"}`}
                                 sizes="(max-width: 1024px) 100vw, 33vw"
                               />
                             ) : (

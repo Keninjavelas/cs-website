@@ -15,6 +15,7 @@ import {
   getEventDisplayDateRange,
   getEventDisplayImage,
   getEventDisplayLocation,
+  isAiIgniteEvent,
   shouldHideEventRegistration,
 } from "@/lib/event-overrides";
 import {
@@ -197,6 +198,7 @@ export default async function EventDetailPage({ params }: PageProps) {
     ...eventIdentity,
     imageUrl: event.image,
   }) || "/assets/college-emblem.png";
+  const usePosterFit = isAiIgniteEvent(eventIdentity);
   const hideRegistration = shouldHideEventRegistration(eventIdentity);
 
   const hasRealEventDate = !isPlaceholderEventDate(displayEventDate);
@@ -262,12 +264,18 @@ export default async function EventDetailPage({ params }: PageProps) {
         {eventMedia.length > 0 ? (
           <MediaGallery media={eventMedia} />
         ) : (
-          <div className="relative h-64 md:h-96 rounded-lg overflow-hidden border border-white/10 bg-gradient-to-br from-primary/20 to-primary/5">
+          <div
+            className={`relative rounded-lg overflow-hidden border border-white/10 ${
+              usePosterFit
+                ? "h-[28rem] md:h-[40rem] bg-black"
+                : "h-64 md:h-96 bg-gradient-to-br from-primary/20 to-primary/5"
+            }`}
+          >
             <Image
               src={displayEventImage}
               alt={event.title}
               fill
-              className="object-cover"
+              className={usePosterFit ? "object-contain" : "object-cover"}
               sizes="(max-width: 768px) 100vw, 1200px"
             />
           </div>
