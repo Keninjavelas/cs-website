@@ -12,10 +12,17 @@ import { MediaGallery } from "@/components/media-gallery";
 import { MISPLACED_EVENT_SLUGS } from "@/lib/curated-content";
 import { extractEventWebsite } from "@/lib/event-content";
 import {
+  getEventDisplayDateRange,
+  getEventDisplayImage,
+  getEventDisplayLocation,
+  shouldHideEventRegistration,
+} from "@/lib/event-overrides";
+import {
   isPlaceholderEventDate,
   isPlaceholderEventLocation,
 } from "@/lib/event-placeholders";
 import { type MediaItem } from "@/lib/media-upload";
+import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
@@ -176,13 +183,32 @@ export default async function EventDetailPage({ params }: PageProps) {
     : localEvent!;
   const hasSupabaseData = !!supabaseEvent;
   const { cleanDescription, websiteUrl } = extractEventWebsite(event.description);
+  const eventIdentity = { title: event.title, slug: event.slug };
+  const dateOverride = getEventDisplayDateRange({
+    ...eventIdentity,
+    eventDate: event.date,
+  });
+  const displayEventDate = dateOverride.startDate ?? event.date;
+  const displayEventLocation = getEventDisplayLocation({
+    ...eventIdentity,
+    location: event.location,
+  });
+  const displayEventImage = getEventDisplayImage({
+    ...eventIdentity,
+    imageUrl: event.image,
+  });
+  const hideRegistration = shouldHideEventRegistration(eventIdentity);
 
-  const hasRealEventDate = !isPlaceholderEventDate(event.date);
-  const hasRealEventLocation = !isPlaceholderEventLocation(event.location);
-  const isUpcoming = hasRealEventDate ? new Date(event.date!) > new Date() : true;
-  const eventDateLabel = hasRealEventDate ? formatDateTime(event.date!) : "Date to be announced";
-  const eventDateShortLabel = hasRealEventDate ? formatDate(event.date!) : "To be announced";
-  const eventLocationLabel = hasRealEventLocation ? event.location! : "Venue to be announced";
+  const hasRealEventDate = !isPlaceholderEventDate(displayEventDate);
+  const hasRealEventLocation = !isPlaceholderEventLocation(displayEventLocation);
+  const isUpcoming = hasRealEventDate ? new Date(displayEventDate!) > new Date() : true;
+  const eventDateLabel = dateOverride.longLabel
+    ?? (hasRealEventDate ? formatDateTime(displayEventDate!) : "Date to be announced");
+  const eventDateShortLabel = dateOverride.shortLabel
+    ?? (hasRealEventDate ? formatDate(displayEventDate!) : "To be announced");
+  const eventLocationLabel = hasRealEventLocation
+    ? displayEventLocation!
+    : "Venue to be announced";
 
   // JSON-LD structured data for Event
   const eventSchema = {
@@ -190,7 +216,8 @@ export default async function EventDetailPage({ params }: PageProps) {
     "@type": "Event",
     name: event.title,
     description: cleanDescription,
-    ...(hasRealEventDate ? { startDate: event.date } : {}),
+    ...(hasRealEventDate ? { startDate: displayEventDate } : {}),
+    ...(dateOverride.endDate ? { endDate: dateOverride.endDate } : {}),
     location: {
       "@type": "Place",
       name: eventLocationLabel,
@@ -235,8 +262,14 @@ export default async function EventDetailPage({ params }: PageProps) {
         {eventMedia.length > 0 ? (
           <MediaGallery media={eventMedia} />
         ) : (
-          <div className="h-64 md:h-96 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center text-muted-foreground">
-            <p className="text-lg">Event Banner</p>
+          <div className="relative h-64 md:h-96 rounded-lg overflow-hidden border border-white/10 bg-gradient-to-br from-primary/20 to-primary/5">
+            <Image
+              src={displayEventImage}
+              alt={event.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 1200px"
+            />
           </div>
         )}
       </div>
@@ -302,69 +335,68 @@ export default async function EventDetailPage({ params }: PageProps) {
           </Card>
         </div>
 
-        {/* Sidebar - Registration */}
-        <div className="lg:col-span-1">
-          <Card className="sticky top-8">
-            <CardHeader>
-              <CardTitle>Registration</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {hasSupabaseData && supabaseEvent ? (
-                // Show registration form for Supabase events
-                <EventRegistrationForm
-                  eventId={supabaseEvent.id}
-                  eventTitle={supabaseEvent.title}
-                />
-              ) : isUpcoming ? (
-                // Show "coming soon" for local events
-                <>
-                  <div className="bg-primary/10 border border-primary/20 rounded-lg p-4">
-                    <div className="flex items-start space-x-3">
-                      <AlertCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-medium text-primary mb-1">
-                          Online Registration Coming Soon
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          Our online registration system is currently under development. 
-                          For now, please contact us directly to register for this event.
-                        </p>
+        {!hideRegistration && (
+          <div className="lg:col-span-1">
+            <Card className="sticky top-8">
+              <CardHeader>
+                <CardTitle>Registration</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {hasSupabaseData && supabaseEvent ? (
+                  <EventRegistrationForm
+                    eventId={supabaseEvent.id}
+                    eventTitle={supabaseEvent.title}
+                  />
+                ) : isUpcoming ? (
+                  <>
+                    <div className="bg-primary/10 border border-primary/20 rounded-lg p-4">
+                      <div className="flex items-start space-x-3">
+                        <AlertCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-medium text-primary mb-1">
+                            Online Registration Coming Soon
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            Our online registration system is currently under development.
+                            For now, please contact us directly to register for this event.
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Event Date</span>
-                      <span className="font-medium">{eventDateShortLabel}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Location</span>
-                      <span className="font-medium">{eventLocationLabel}</span>
-                    </div>
-                    {event.capacity && (
+                    <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Available Seats</span>
-                        <span className="font-medium">{event.capacity}</span>
+                        <span className="text-muted-foreground">Event Date</span>
+                        <span className="font-medium">{eventDateShortLabel}</span>
                       </div>
-                    )}
-                  </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Location</span>
+                        <span className="font-medium">{eventLocationLabel}</span>
+                      </div>
+                      {event.capacity && (
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Available Seats</span>
+                          <span className="font-medium">{event.capacity}</span>
+                        </div>
+                      )}
+                    </div>
 
-                  <Button className="w-full" asChild>
-                    <Link href="/contact">Contact Us to Register</Link>
-                  </Button>
-                </>
-              ) : (
-                <div className="text-center py-6">
-                  <Clock className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
-                  <p className="text-muted-foreground">
-                    This event has already concluded.
-                  </p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+                    <Button className="w-full" asChild>
+                      <Link href="/contact">Contact Us to Register</Link>
+                    </Button>
+                  </>
+                ) : (
+                  <div className="text-center py-6">
+                    <Clock className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                    <p className="text-muted-foreground">
+                      This event has already concluded.
+                    </p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </div>
       </div>
     </>

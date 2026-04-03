@@ -6,6 +6,10 @@ import { InnerPageHeroIllustration } from "@/components/layout/InnerPageHeroIllu
 import { MISPLACED_EVENT_SLUGS } from "@/lib/curated-content";
 import { extractEventWebsite } from "@/lib/event-content";
 import {
+  getEventDisplayDateRange,
+  getEventDisplayLocation,
+} from "@/lib/event-overrides";
+import {
   isPlaceholderEventDate,
   isPlaceholderEventLocation,
 } from "@/lib/event-placeholders";
@@ -61,6 +65,34 @@ export default async function EventsPage() {
       hour: "numeric",
       minute: "2-digit",
     });
+  };
+
+  const getEventCardMeta = (event: EventRecord) => {
+    const dateOverride = getEventDisplayDateRange({
+      title: event.title,
+      slug: event.slug,
+      eventDate: event.event_date,
+    });
+    const displayDate = dateOverride.startDate ?? event.event_date;
+    const displayLocation = getEventDisplayLocation({
+      title: event.title,
+      slug: event.slug,
+      location: event.location,
+    });
+
+    return {
+      displayDate,
+      displayLocation,
+      dateLabel: dateOverride.longLabel ?? formatEventDate(displayDate),
+      badgeDateLabel: dateOverride.shortLabel
+        ?? (isPlaceholderEventDate(displayDate)
+          ? "TBA"
+          : new Date(displayDate!).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })),
+    };
   };
 
   return (
@@ -168,6 +200,7 @@ export default async function EventsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {chapterEvents.map((event) => {
                 const { cleanDescription, websiteUrl } = extractEventWebsite(event.description);
+                const { displayLocation, dateLabel, badgeDateLabel } = getEventCardMeta(event);
 
                 return (
                   <article
@@ -179,13 +212,7 @@ export default async function EventsPage() {
                         Chapter Event
                       </span>
                       <span className="text-xs text-muted-foreground">
-                        {isPlaceholderEventDate(event.event_date)
-                          ? "TBA"
-                          : new Date(event.event_date!).toLocaleDateString("en-IN", {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            })}
+                        {badgeDateLabel}
                       </span>
                     </div>
 
@@ -196,14 +223,14 @@ export default async function EventsPage() {
                     <div className="space-y-2 text-sm text-slate-300 mb-4">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 text-primary" />
-                        <span>{formatEventDate(event.event_date)}</span>
+                        <span>{dateLabel}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-primary" />
                         <span>
-                          {isPlaceholderEventLocation(event.location)
+                          {isPlaceholderEventLocation(displayLocation)
                             ? "Venue to be announced"
-                            : event.location}
+                            : displayLocation}
                         </span>
                       </div>
                     </div>

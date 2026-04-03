@@ -26,6 +26,11 @@ import { Button } from "@/components/ui/button";
 import HeroParallax from "@/components/hero-parallax";
 import { extractEventWebsite } from "@/lib/event-content";
 import {
+  getEventDisplayDateRange,
+  getEventDisplayImage,
+  getEventDisplayLocation,
+} from "@/lib/event-overrides";
+import {
   isPlaceholderEventDate,
   isPlaceholderEventLocation,
 } from "@/lib/event-placeholders";
@@ -190,6 +195,31 @@ export default function HomeExperience({
       month: "short",
       day: "numeric",
     });
+  };
+
+  const getEventCardMeta = (event: EventPreview) => {
+    const dateOverride = getEventDisplayDateRange({
+      title: event.title,
+      slug: event.slug,
+      eventDate: event.event_date,
+    });
+    const displayDate = dateOverride.startDate ?? event.event_date;
+    const displayLocation = getEventDisplayLocation({
+      title: event.title,
+      slug: event.slug,
+      location: event.location,
+    });
+    const displayImage = getEventDisplayImage({
+      title: event.title,
+      slug: event.slug,
+      imageUrl: event.image_url,
+    });
+
+    return {
+      dateLabel: dateOverride.longLabel ?? formatEventDate(displayDate),
+      displayLocation,
+      displayImage,
+    };
   };
 
   return (
@@ -496,6 +526,7 @@ export default function HomeExperience({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {featuredEvents.map((event, index) => {
                   const { cleanDescription } = extractEventWebsite(event.description);
+                  const { dateLabel, displayLocation, displayImage } = getEventCardMeta(event);
 
                   return (
                     <motion.div
@@ -508,9 +539,9 @@ export default function HomeExperience({
                       <Link href={`/events/${event.slug}`} className="group block h-full">
                         <article className="glass-card rounded-2xl overflow-hidden h-full border border-white/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-1">
                           <div className="relative h-52 overflow-hidden">
-                            {event.image_url ? (
+                            {displayImage ? (
                               <Image
-                                src={event.image_url}
+                                src={displayImage}
                                 alt={event.title}
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -533,14 +564,14 @@ export default function HomeExperience({
                             <div className="flex flex-col gap-2 text-sm text-slate-300">
                               <div className="flex items-center gap-2">
                                 <CalendarDays className="h-4 w-4 text-primary" />
-                                <span>{formatEventDate(event.event_date)}</span>
+                                <span>{dateLabel}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-primary" />
                                 <span>
-                                  {isPlaceholderEventLocation(event.location)
+                                  {isPlaceholderEventLocation(displayLocation)
                                     ? "Venue to be announced"
-                                    : event.location}
+                                    : displayLocation}
                                 </span>
                               </div>
                             </div>
