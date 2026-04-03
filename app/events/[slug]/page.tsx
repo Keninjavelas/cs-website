@@ -196,7 +196,7 @@ export default async function EventDetailPage({ params }: PageProps) {
   const displayEventImage = getEventDisplayImage({
     ...eventIdentity,
     imageUrl: event.image,
-  });
+  }) || "/assets/college-emblem.png";
   const hideRegistration = shouldHideEventRegistration(eventIdentity);
 
   const hasRealEventDate = !isPlaceholderEventDate(displayEventDate);
