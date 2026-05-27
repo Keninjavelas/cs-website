@@ -10,6 +10,7 @@ import AnnouncementTicker from "@/components/announcement-ticker";
 import TypingEasterEgg from "@/components/typing-easter-egg";
 import IntroScreen from "@/components/intro-screen";
 import { createSupabaseServer } from "@/lib/supabase-ssr";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -150,6 +151,7 @@ export default async function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <OwlMascot />
+        <Analytics />
       </body>
     </html>
   );
